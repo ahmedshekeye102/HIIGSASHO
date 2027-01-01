@@ -1,0 +1,17 @@
+{
+  "id": "/HIIGSASHO/",
+  "name": "HIIGSASHO — Planner",
+  "short_name": "HIIGSASHO",
+  "description": "Qorshee. Joogtee. Guulayso.",
+  "lang": "so",
+  "start_url": "/HIIGSASHO/",
+  "scope": "/HIIGSASHO/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "icons": [
+    { "src": "/HIIGSASHO/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/HIIGSASHO/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
