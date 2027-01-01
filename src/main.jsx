@@ -1,8 +1,38 @@
+useEffect(() => {
+  if (!reminderEnabled) return;
 
-    check();
-    const timer = window.setInterval(check,15000);
-    return ()=>window.clearInterval(timer);
-  },[reminderEnabled,reminderTime,lang]);
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+  let lastSent = "";
+
+  const check = () => {
+    const now = new Date();
+    const currentTime =
+      String(now.getHours()).padStart(2, "0") + ":" +
+      String(now.getMinutes()).padStart(2, "0");
+
+    const stamp = now.toDateString() + currentTime;
+
+    if (currentTime === reminderTime && lastSent !== stamp) {
+      lastSent = stamp;
+
+      new Notification(
+        lang === "so" ? "Xusuusin HIIGSASHO" : "HIIGSASHO Reminder",
+        {
+          body: lang === "so"
+            ? "Waa waqtigii qorshahaaga."
+            : "It's time for your plan."
+        }
+      );
+    }
+  };
+
+  check();
+
+  const timer = window.setInterval(check, 15000);
+
+  return () => window.clearInterval(timer);
+}, [reminderEnabled, reminderTime, lang]);
 
   const completedDates = useMemo(()=>{
     const grouped = {};
