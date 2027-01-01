@@ -1,5 +1,4 @@
-      }
-    };
+
     check();
     const timer = window.setInterval(check,15000);
     return ()=>window.clearInterval(timer);
